@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>రాజి గారి వర్కౌట్ ప్లాన్ 💪</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B35; --yellow: #FFD23F; --teal: #1DBFB8;
+    --purple: #9B5DE5; --green: #06D6A0; --pink: #F72585;
+    --dark: #1A1A2E; --body-bg: #FFF8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 18px; }
+  body { font-family: 'Nunito', sans-serif; background: var(--body-bg); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 55%, var(--purple) 100%); color: white; text-align: center; padding: 48px 20px 64px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 50%, rgba(255,255,255,0.12) 0%, transparent 55%); }
+  .hero-emoji { font-size: 56px; display: block; margin-bottom: 10px; animation: bounce 2.2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 { font-family: 'Fredoka One', cursive; font-size: clamp(2rem, 8vw, 3.4rem); text-shadow: 2px 3px 0 rgba(0,0,0,0.18); position: relative; }
+  .hero p { font-size: clamp(1rem, 4vw, 1.2rem); margin-top: 10px; opacity: 0.93; font-weight: 700; position: relative; }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; position: relative; }
+  .badge { background: rgba(255,255,255,0.22); border: 2px solid rgba(255,255,255,0.45); border-radius: 50px; padding: 7px 16px; font-size: clamp(0.82rem, 3.5vw, 0.95rem); font-weight: 800; color: white; }
+
+  /* NAV */
+  .nav-wrapper { background: var(--dark); position: sticky; top: 0; z-index: 200; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav-wrapper::-webkit-scrollbar { display: none; }
+  .nav-tabs { display: flex; gap: 4px; padding: 10px 12px; min-width: max-content; }
+  .tab-btn { background: transparent; border: none; border-radius: 10px; padding: 12px 18px; color: rgba(255,255,255,0.55); font-family: 'Nunito', sans-serif; font-size: clamp(0.9rem, 3.5vw, 1rem); font-weight: 800; cursor: pointer; transition: all 0.2s; white-space: nowrap; min-height: 46px; touch-action: manipulation; }
+  .tab-btn:active { opacity: 0.8; transform: scale(0.97); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 24px 14px 60px; max-width: 700px; margin: 0 auto; }
+  .section.visible { display: block; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  /* DAY HEADER */
+  .day-header { border-radius: 18px; padding: 24px 20px 20px; margin-bottom: 22px; color: white; position: relative; overflow: hidden; }
+  .day-header::after { content: attr(data-emoji); position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 60px; opacity: 0.2; line-height: 1; }
+  .day-header h2 { font-family: 'Fredoka One', cursive; font-size: clamp(1.5rem, 6vw, 2rem); text-shadow: 1px 2px 0 rgba(0,0,0,0.18); }
+  .day-header .focus-label { display: inline-block; background: rgba(255,255,255,0.22); border-radius: 50px; padding: 4px 14px; font-size: clamp(0.85rem, 3.5vw, 0.95rem); font-weight: 700; margin-top: 8px; }
+
+  /* EXERCISE CARD */
+  .exercise-card { background: white; border-radius: 18px; padding: 20px 18px; margin-bottom: 18px; box-shadow: 0 3px 16px rgba(0,0,0,0.08); border-left: 6px solid var(--orange); }
+  .exercise-card:nth-child(2) { border-left-color: var(--teal); }
+  .exercise-card:nth-child(3) { border-left-color: var(--purple); }
+  .exercise-card:nth-child(4) { border-left-color: var(--green); }
+  .exercise-card:nth-child(5) { border-left-color: var(--pink); }
+  .exercise-card:nth-child(6) { border-left-color: var(--yellow); }
+  .exercise-name { font-family: 'Fredoka One', cursive; font-size: clamp(1.2rem, 5vw, 1.4rem); color: var(--dark); margin-bottom: 10px; }
+  .exercise-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .meta-chip { background: #F0F4FF; border-radius: 50px; padding: 5px 14px; font-size: clamp(0.85rem, 3.5vw, 0.95rem); font-weight: 800; color: #444; }
+  .meta-chip.hl { background: var(--yellow); color: var(--dark); }
+  .notes-box { background: #FFF8E1; border-radius: 12px; padding: 10px 14px; font-size: clamp(0.9rem, 3.5vw, 1rem); color: #555; font-weight: 600; margin-bottom: 14px; }
+
+  /* VIDEO BUTTON */
+  .video-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 16px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+    color: white;
+    background: linear-gradient(135deg, #FF0000, #CC0000);
+    box-shadow: 0 4px 16px rgba(255,0,0,0.3);
+    margin-top: 10px;
+    touch-action: manipulation;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .video-btn:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(255,0,0,0.2); }
+  .video-btn .yt-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .video-btn span { line-height: 1.2; }
+  .video-btn .sub { display: block; font-family: 'Nunito', sans-serif; font-size: clamp(0.8rem, 3vw, 0.88rem); opacity: 0.85; font-weight: 700; margin-top: 2px; }
+
+  /* SECTION LABEL */
+  .section-label { display: flex; align-items: center; gap: 10px; font-family: 'Fredoka One', cursive; font-size: clamp(1.2rem, 5vw, 1.5rem); color: var(--dark); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 3px dashed rgba(0,0,0,0.1); }
+
+  /* COOLDOWN */
+  .cooldown-box { background: linear-gradient(135deg, #E8F8F5, #D6EAF8); border-radius: 18px; padding: 22px 18px; margin-top: 28px; }
+  .cooldown-box h3 { font-family: 'Fredoka One', cursive; font-size: clamp(1.2rem, 5vw, 1.4rem); margin-bottom: 14px; }
+  .cooldown-item { display: flex; align-items: center; gap: 12px; font-size: clamp(0.95rem, 4vw, 1.05rem); font-weight: 600; color: #333; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .cooldown-item:last-child { border-bottom: none; }
+  .cooldown-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+  /* COMPLETE BUTTON */
+  .complete-btn { display: block; width: 100%; margin-top: 28px; padding: 18px 16px; font-family: 'Fredoka One', cursive; font-size: clamp(1.2rem, 5vw, 1.5rem); border: none; border-radius: 18px; cursor: pointer; transition: all 0.25s; color: white; background: linear-gradient(135deg, var(--green), var(--teal)); box-shadow: 0 5px 18px rgba(6,214,160,0.35); touch-action: manipulation; min-height: 60px; }
+  .complete-btn:active { transform: scale(0.98); }
+  .complete-btn.done { background: linear-gradient(135deg, #aaa, #888); box-shadow: none; }
+
+  /* OVERVIEW */
+  .motive-banner { background: linear-gradient(135deg, var(--yellow), var(--orange)); border-radius: 18px; padding: 22px 18px; text-align: center; margin-bottom: 22px; color: var(--dark); }
+  .motive-banner p { font-size: clamp(1.1rem, 5vw, 1.3rem); font-weight: 800; }
+  .motive-banner .quote { font-size: clamp(0.9rem, 3.8vw, 1rem); font-weight: 600; opacity: 0.75; margin-top: 5px; }
+  .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 360px) { .week-grid { grid-template-columns: 1fr; } }
+  .week-card { border-radius: 18px; padding: 20px 16px; color: white; cursor: pointer; transition: transform 0.2s; box-shadow: 0 5px 18px rgba(0,0,0,0.14); position: relative; overflow: hidden; touch-action: manipulation; min-height: 130px; }
+  .week-card:active { transform: scale(0.97); }
+  .week-card::after { content: attr(data-emoji); position: absolute; right: 10px; bottom: 6px; font-size: 40px; opacity: 0.2; }
+  .week-card h3 { font-family: 'Fredoka One', cursive; font-size: clamp(1.05rem, 4.5vw, 1.2rem); }
+  .week-card p { font-size: clamp(0.8rem, 3.5vw, 0.88rem); font-weight: 600; opacity: 0.9; margin-top: 3px; }
+  .week-card .ex-count { display: inline-block; background: rgba(255,255,255,0.22); border-radius: 50px; padding: 3px 10px; font-size: clamp(0.75rem, 3vw, 0.82rem); font-weight: 800; margin-top: 10px; }
+  .completed-badge { display: none; position: absolute; top: 10px; right: 10px; background: white; color: var(--green); font-size: 1.1rem; border-radius: 50%; width: 28px; height: 28px; align-items: center; justify-content: center; font-weight: 900; z-index: 2; }
+  .week-card.done .completed-badge { display: flex; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-emoji">🌟</span>
+  <h1>రాజి గారి వర్కౌట్ వారం</h1>
+  <p>స్ట్రాంగ్‌గా, స్థిరంగా & సంతోషంగా — మీరు ఇది ఖచ్చితంగా చేయగలరు! ❤️</p>
+  <div class="hero-badges">
+    <span class="badge">🗓️ 5 యాక్టివ్ రోజులు</span>
+    <span class="badge">🧘 పెద్దవారికి అనువైనది</span>
+    <span class="badge">💧 నీళ్లు తాగుతూ ఉండండి</span>
+    <span class="badge">❤️ మీ వేగంతోనే చేయండి</span>
+  </div>
+</div>
+
+<div class="nav-wrapper">
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="overview" style="background:#FFD23F;color:#1A1A2E;" onclick="switchTab('overview',this,'#FFD23F')">🗓️ వివరాలు</button>
+    <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup',this,'#FF6B35')">🔥 వార్మప్</button>
+    <button class="tab-btn" data-tab="mon" onclick="switchTab('mon',this,'#F72585')">సోమ</button>
+    <button class="tab-btn" data-tab="tue" onclick="switchTab('tue',this,'#9B5DE5')">మంగళ</button>
+    <button class="tab-btn" data-tab="wed" onclick="switchTab('wed',this,'#1DBFB8')">బుధ</button>
+    <button class="tab-btn" data-tab="thu" onclick="switchTab('thu',this,'#06D6A0')">గురు</button>
+    <button class="tab-btn" data-tab="fri" onclick="switchTab('fri',this,'#FF6B35')">శుక్ర</button>
+  </div>
+</div>
+
+<!-- ====== OVERVIEW ====== -->
+<div id="sec-overview" class="section visible">
+  <div class="motive-banner">
+    <p>💪 ప్రతి ఎక్సర్‌సైజ్ మిమ్మల్ని మరింత స్ట్రాంగ్‌గా మారుస్తుంది, రాజి!</p>
+    <div class="quote">మీ వర్కౌట్ స్టార్ట్ చేయడానికి కింద ఉన్న ఏ రోజైనా టాప్ చేయండి 👇</div>
+  </div>
+  <div class="week-grid">
+    <div class="week-card" data-emoji="🔥" style="background:linear-gradient(135deg,#FF6B35,#FF9A5C)" onclick="switchTabById('warmup','#FF6B35')">
+      <div class="completed-badge" id="badge-warmup">✓</div>
+      <h3>రోజూ చేసే వార్మప్</h3><p>ప్రతి రోజు · 8–10 నిమిషాలు</p><span class="ex-count">5 ఎక్సర్‌సైజ్‌లు</span>
+    </div>
+    <div class="week-card" data-emoji="🦵" style="background:linear-gradient(135deg,#F72585,#FF6BAE)" onclick="switchTabById('mon','#F72585')">
+      <div class="completed-badge" id="badge-mon">✓</div>
+      <h3>సోమవారం</h3><p>కాలి కండరాలు · బ్యాలెన్స్</p><span class="ex-count">5 ఎక్సర్‌సైజ్‌లు</span>
+    </div>
+    <div class="week-card" data-emoji="💪" style="background:linear-gradient(135deg,#9B5DE5,#C77DFF)" onclick="switchTabById('tue','#9B5DE5')">
+      <div class="completed-badge" id="badge-tue">✓</div>
+      <h3>మంగళవారం</h3><p>చేతులు, ఛాతీ · ఫ్లెక్సిబిలిటీ</p><span class="ex-count">5 ఎక్సర్‌సైజ్‌లు</span>
+    </div>
+    <div class="week-card" data-emoji="🧘" style="background:linear-gradient(135deg,#1DBFB8,#5EEAD4)" onclick="switchTabById('wed','#1DBFB8')">
+      <div class="completed-badge" id="badge-wed">✓</div>
+      <h3>బుధవారం</h3><p>యాక్టివ్ రికవరీ (రిలాక్సేషన్)</p><span class="ex-count">4 ఎక్సర్‌సైజ్‌లు</span>
+    </div>
+    <div class="week-card" data-emoji="🏋️" style="background:linear-gradient(135deg,#06D6A0,#00B4D8)" onclick="switchTabById('thu','#06D6A0')">
+      <div class="completed-badge" id="badge-thu">✓</div>
+      <h3>గురువారం</h3><p>మొత్తం శరీరం (Full Body)</p><span class="ex-count">5 ఎక్సర్‌సైజ్‌లు</span>
+    </div>
+    <div class="week-card" data-emoji="⚖️" style="background:linear-gradient(135deg,#FF6B35,#FFD23F)" onclick="switchTabById('fri','#FF6B35')">
+      <div class="completed-badge" id="badge-fri">✓</div>
+      <h3>శుక్రవారం</h3><p>బ్యాలెన్స్ & కోర్</p><span class="ex-count">5 ఎక్సర్‌సైజ్‌లు</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== WARMUP ====== -->
+<div id="sec-warmup" class="section">
+  <div class="day-header" data-emoji="🔥" style="background:linear-gradient(135deg,#FF6B35,#FF9A5C)">
+    <h2>🔥 రోజూ చేసే వార్మప్</h2><span class="focus-label">ప్రతి రోజు · 8–10 నిమిషాలు</span>
+  </div>
+  <div class="section-label">🏃 వార్మప్ ఎక్సర్‌సైజ్‌లు</div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కుర్చీలో కూర్చుని నడవడం (Seated March in Place)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 2 నిమిషాలు</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/3uYm4pjByP0" target="_blank">
+      <span class="yt-icon">▶️</span>
+      <span>వీడియో చూడండి<span class="sub">Seated March in Place</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">మెడను తిప్పడం (Neck Rolls - Gentle)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ ఇరువైపులా 30 సెకన్లు</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/PBAKUjC1pw4" target="_blank">
+      <span class="yt-icon">▶️</span>
+      <span>వీడియో చూడండి<span class="sub">Neck Rolls</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">భుజాలను తిప్పడం (Shoulder Circles)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 1 నిమిషం</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/WH-z4ZVpl5c" target="_blank">
+      <span class="yt-icon">▶️</span>
+      <span>వీడియో చూడండి<span class="sub">Shoulder Circles</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">పాదాలను తిప్పడం (Ankle Circles)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 1 నిమిషం</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/pPHkOXX-4GA" target="_blank">
+      <span class="yt-icon">▶️</span>
+      <span>వీడియో చూడండి<span class="sub">Ankle Circles</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">🌅 ఉదయం ఎండలో నడక (Morning Sunlight Walk)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 5–15 నిమిషాలు</span></div>
+    <div class="notes-box">☀️ బయటకు వెళ్లి తాజా గాలిని ఆస్వాదించండి — నెమ్మదిగా నడవండి, హడావిడి వద్దు!</div>
+  </div>
+
+  <button class="complete-btn" id="btn-warmup" onclick="markDone('warmup')">🎉 వార్మప్ పూర్తయింది!</button>
+</div>
+
+<!-- ====== MONDAY ====== -->
+<div id="sec-mon" class="section">
+  <div class="day-header" data-emoji="🦵" style="background:linear-gradient(135deg,#F72585,#FF6BAE)">
+    <h2>సోమవారం – కాలి కండరాలు (Lower Body)</h2><span class="focus-label">🎯 బ్యాలెన్స్ & స్థిరత్వం</span>
+  </div>
+  <div class="section-label">💪 ఎక్సర్‌సైజ్‌లు</div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కుర్చీలో కూర్చుని లేవడం (Sit-to-Stand)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 8 సార్లు (Reps)</span></div>
+    <div class="notes-box">🪑 నెమ్మదిగా, కంట్రోల్‌గా చేయండి — టైమ్ తీసుకోండి!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/cUz_TSy7_fw" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Sit-to-Stand</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">నిలబడి నడవడం (Standing March)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 20 అడుగులు</span></div>
+    <div class="notes-box">🪑 మోకాళ్లను మెల్లగా పైకి లేపండి — బ్యాలెన్స్ కోసం కుర్చీ పట్టుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/1k3ijOwAT78" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Standing March</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">మడమలను పైకి లేపడం (Heel Raises)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 10 సార్లు</span></div>
+    <div class="notes-box">🪑 సపోర్ట్ కోసం కుర్చీ పట్టుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/d0uWBMweZHQ" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Heel Raises</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">ఒక కాలిపై నిలబడడం (Single Leg Stand)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఒక్కో కాలిపై 20 సెకన్లు</span></div>
+    <div class="notes-box">🪑 అవసరమైతే కుర్చీ వాడండి — సేఫ్టీ ముఖ్యం!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/Rq-1SATU53E" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Single Leg Stand</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కుర్చీలో కాళ్లు చాపడం (Seated Leg Extensions)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">2 సెట్స్ × ఒక్కో కాలికి 10 సార్లు</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/TLkzsTR6rMY" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Seated Leg Extensions</span></span>
+    </a>
+  </div>
+
+  <div class="cooldown-box">
+    <h3>🌬️ కూల్ డౌన్ (Cool Down)</h3>
+    <div class="cooldown-item"><span class="cooldown-icon">🤸</span> శరీరం మొత్తాన్ని తేలికగా స్ట్రెచ్ చేయండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🪑</span> కుర్చీలో కూర్చుని నెమ్మదిగా ముందుకు వంగండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🌬️</span> 5 సార్లు దీర్ఘంగా ముక్కుతో గాలి పీల్చి నోటితో వదలండి</div>
+  </div>
+  <button class="complete-btn" id="btn-mon" onclick="markDone('mon')">🎉 సోమవారం పూర్తయింది! గ్రేట్ జాబ్!</button>
+</div>
+
+<!-- ====== TUESDAY ====== -->
+<div id="sec-tue" class="section">
+  <div class="day-header" data-emoji="💪" style="background:linear-gradient(135deg,#9B5DE5,#C77DFF)">
+    <h2>మంగళవారం – చేతులు & ఛాతీ (Upper Body)</h2><span class="focus-label">🎯 ఫ్లెక్సిబిలిటీ</span>
+  </div>
+  <div class="section-label">💪 ఎక్సర్‌సైజ్‌లు</div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">వాల్ పుష్-అప్స్ (Wall Push-Ups)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 8–10 సార్లు</span></div>
+    <div class="notes-box">🙌 గోడపై చేతులను భుజాల వెడల్పులో ఉంచండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/whyp41YIN8A" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Wall Push-Ups</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కూర్చుని బరువులు ఎత్తడం (Seated Shoulder Press)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 10 సార్లు</span></div>
+    <div class="notes-box">🍶 బరువుల కోసం వాటర్ బాటిల్స్ ఉపయోగించవచ్చు!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/cLmgQRx4kVM" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Shoulder Press</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కూర్చుని రెసిస్టెన్స్ బ్యాండ్ లాగడం (Seated Row)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 10 సార్లు</span></div>
+    <div class="notes-box">🏋️ దానికి బదులుగా టవల్ స్ట్రెచ్ కూడా చేయవచ్చు</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/oIIRajGaSfo" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Seated Row</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">ఛాతీని చాచడం (Chest Opener Stretch)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 20 సెకన్లు ఆపాలి</span></div>
+    <div class="notes-box">🌬️ స్ట్రెచ్ చేస్తున్నప్పుడు దీర్ఘంగా శ్వాస తీసుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/Cka38QWoVeY" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Chest Opener Stretch</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">మణికట్టు & వేళ్ల స్ట్రెచెస్ (Wrist & Finger Stretches)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">2 సెట్స్ × 30 సెకన్లు</span></div>
+    <div class="notes-box">🩸 చేతుల్లో రక్తప్రసరణకు ఇది చాలా ముఖ్యం!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/63LEj3oP6lA" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Wrist & Finger Stretches</span></span>
+    </a>
+  </div>
+
+  <div class="cooldown-box">
+    <h3>🌬️ కూల్ డౌన్ (Cool Down)</h3>
+    <div class="cooldown-item"><span class="cooldown-icon">🤸</span> శరీరం మొత్తాన్ని తేలికగా స్ట్రెచ్ చేయండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🪑</span> కుర్చీలో కూర్చుని నెమ్మదిగా ముందుకు వంగండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🌬️</span> 5 సార్లు దీర్ఘంగా శ్వాస తీసుకోండి</div>
+  </div>
+  <button class="complete-btn" id="btn-tue" onclick="markDone('tue')">🎉 మంగళవారం పూర్తయింది! ఆసమ్!</button>
+</div>
+
+<!-- ====== WEDNESDAY ====== -->
+<div id="sec-wed" class="section">
+  <div class="day-header" data-emoji="🧘" style="background:linear-gradient(135deg,#1DBFB8,#5EEAD4)">
+    <h2>బుధవారం – రికవరీ (Recovery)</h2><span class="focus-label">🎯 సులభ కదలికలు & రిలాక్సేషన్</span>
+  </div>
+  <div class="section-label">🧘 ఎక్సర్‌సైజ్‌లు</div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">🚶 తేలికపాటి నడక (Gentle Walk)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 10 నిమిషాలు</span></div>
+    <div class="notes-box">🌿 మీకు కంఫర్టబుల్‌గా ఉండే వేగంతో నడవండి — ప్రశాంతంగా శ్వాస తీసుకోండి!</div>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కూర్చుని వెన్నెముక తిప్పడం (Seated Spinal Twist)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఇరువైపులా 20 సెకన్లు</span></div>
+    <div class="notes-box">🌀 జెర్క్స్ లేకుండా స్మూత్‌గా చేయండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/eFqGy2IxzF8" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Seated Spinal Twist</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">హిప్ స్ట్రెచ్ (Hip Flexor Stretch - Seated)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఇరువైపులా 20 సెకన్లు</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/PX6J9g1oAAE" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Hip Flexor Stretch</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కుర్చీలో క్యాట్-కౌ (Cat-Cow Seated in Chair)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 2 నిమిషాలు</span></div>
+    <div class="notes-box">🌬️ ప్రతి కదలికతో పాటు దీర్ఘంగా శ్వాస తీసుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/bI6OhBc42Rw" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Cat-Cow Seated</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">🌬️ దీర్ఘంగా శ్వాస తీసుకోవడం & రిలాక్సేషన్</div>
+    <div class="exercise-meta"><span class="meta-chip hl">⏱️ 5 నిమిషాలు</span></div>
+    <div class="notes-box">👃 ముక్కుతో పీల్చి... నోటితో వదలండి. ప్రశాంతంగా రిలాక్స్ అవ్వండి!</div>
+  </div>
+
+  <button class="complete-btn" id="btn-wed" onclick="markDone('wed')">🎉 బుధవారం పూర్తయింది! బ్యూటిఫుల్!</button>
+</div>
+
+<!-- ====== THURSDAY ====== -->
+<div id="sec-thu" class="section">
+  <div class="day-header" data-emoji="🏋️" style="background:linear-gradient(135deg,#06D6A0,#00B4D8)">
+    <h2>గురువారం – మొత్తం శరీరం (Full Body)</h2><span class="focus-label">🎯 పూర్తి శరీర బలం</span>
+  </div>
+  <div class="section-label">💪 ఎక్సర్‌సైజ్‌లు</div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">సగం స్క్వాట్ (Squat to Chair - Partial)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 8 సార్లు</span></div>
+    <div class="notes-box">🪑 పూర్తిగా కూర్చోవద్దు — ముందే పైకి లేవండి!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/ATYX9LAbpdY" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Chair Squat</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కాలును పక్కకి లేపడం (Standing Side Leg Raise)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఇరువైపులా 8 సార్లు</span></div>
+    <div class="notes-box">🪑 బ్యాలెన్స్ కోసం కుర్చీ పట్టుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/1TUM8EutxOQ" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Side Leg Raise</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">బైసెప్ కర్ల్స్ (వాటర్ బాటిల్స్)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 10 సార్లు</span></div>
+    <div class="notes-box">🍶 నెమ్మదిగా చేయండి — కండరాల కదలికను గమనించండి!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/qflOgsA5H-Y" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Bicep Curls</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కూర్చుని చేతులను పైకి చాచడం (Seated Overhead Reach)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 10 సార్లు</span></div>
+    <div class="notes-box">🙆 వెన్నెముక నిటారుగా ఉంచి బాగా పైకి స్ట్రెచ్ చేయండి!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/nG0A7LfRvDg" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Overhead Reach</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">పిక్కల వ్యాయామం (Calf Raises)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 12 సార్లు</span></div>
+    <div class="notes-box">🪑 సపోర్ట్ కోసం కుర్చీ పట్టుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/wBTkIy2F890" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Calf Raises</span></span>
+    </a>
+  </div>
+
+  <div class="cooldown-box">
+    <h3>🌬️ కూల్ డౌన్ (Cool Down)</h3>
+    <div class="cooldown-item"><span class="cooldown-icon">🤸</span> శరీరం మొత్తాన్ని తేలికగా స్ట్రెచ్ చేయండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🪑</span> కుర్చీలో కూర్చుని నెమ్మదిగా ముందుకు వంగండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🌬️</span> 5 సార్లు దీర్ఘంగా శ్వాస తీసుకోండి</div>
+  </div>
+  <button class="complete-btn" id="btn-thu" onclick="markDone('thu')">🎉 గురువారం పూర్తయింది! అద్భుతం!</button>
+</div>
+
+<!-- ====== FRIDAY ====== -->
+<div id="sec-fri" class="section">
+  <div class="day-header" data-emoji="⚖️" style="background:linear-gradient(135deg,#FF6B35,#FFD23F)">
+    <h2>శుక్రవారం – బ్యాలెన్స్ & కోర్</h2><span class="focus-label">🎯 స్థిరత్వం & కోర్ బలం</span>
+  </div>
+  <div class="section-label">💪 ఎక్సర్‌సైజ్‌లు</div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">అడుగులో అడుగు నడక (Heel-to-Toe Walk)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × 10 అడుగులు</span></div>
+    <div class="notes-box">🧱 సేఫ్టీ కోసం గోడ పక్కన నడవండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/JZr7QFnFhlc" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Heel-to-Toe Walk</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కూర్చుని శరీరాన్ని తిప్పడం (Seated Core Twist)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఇరువైపులా 10 సార్లు</span></div>
+    <div class="notes-box">💪 చేతులను ఛాతీపై ఉంచుకుని నెమ్మదిగా తిప్పండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/TU2wAsDQv18" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Seated Core Twist</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">నిలబడి బర్డ్ డాగ్ (Bird Dog - Modified)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఇరువైపులా 6 సార్లు</span></div>
+    <div class="notes-box">🪑 బ్యాలెన్స్ కోసం కుర్చీ పట్టుకోండి</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/BAqsW014YAI" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Bird Dog</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">కూర్చుని మోకాళ్లను పైకి లేపడం (Seated Knee Lifts)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఒక్కో కాలికి 10 సార్లు</span></div>
+    <div class="notes-box">💪 లేపేటప్పుడు పొట్ట కండరాలను కాస్త బిగపట్టండి!</div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/VjM4b2KUehs" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Seated Knee Lifts</span></span>
+    </a>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-name">ఒక కాలిపై నిలబడడం (Standing Balance Hold)</div>
+    <div class="exercise-meta"><span class="meta-chip hl">3 సెట్స్ × ఒక్కో కాలిపై 30 సెకన్లు</span></div>
+    <a class="video-btn" href="https://www.youtube.com/shorts/Gdxj5uquv0k" target="_blank">
+      <span class="yt-icon">▶️</span><span>వీడియో చూడండి<span class="sub">Standing Balance Hold</span></span>
+    </a>
+  </div>
+
+  <div class="cooldown-box">
+    <h3>🌬️ కూల్ డౌన్ (Cool Down)</h3>
+    <div class="cooldown-item"><span class="cooldown-icon">🤸</span> శరీరం మొత్తాన్ని తేలికగా స్ట్రెచ్ చేయండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🪑</span> కుర్చీలో కూర్చుని నెమ్మదిగా ముందుకు వంగండి</div>
+    <div class="cooldown-item"><span class="cooldown-icon">🌬️</span> 5 సార్లు దీర్ఘంగా శ్వాస తీసుకోండి</div>
+  </div>
+  <button class="complete-btn" id="btn-fri" onclick="markDone('fri')">🎉 వారం పూర్తయింది! రాజి, మీరు సూపర్ స్టార్! ⭐</button>
+</div>
+
+<script>
+  function switchTab(tabId, btn, color) {
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('visible'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b){
+      b.style.background = 'transparent';
+      b.style.color = 'rgba(255,255,255,0.55)';
+      b.classList.remove('active');
+    });
+    document.getElementById('sec-' + tabId).classList.add('visible');
+    btn.style.background = color;
+    btn.style.color = '#1A1A2E';
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function switchTabById(tabId, color) {
+    var btn = document.querySelector('[data-tab="' + tabId + '"]');
+    switchTab(tabId, btn, color);
+  }
+  function markDone(day) {
+    var btn = document.getElementById('btn-' + day);
+    btn.textContent = '✅ అయిపోయింది! అద్భుతం!';
+    btn.classList.add('done');
+    var badge = document.getElementById('badge-' + day);
+    if (badge) badge.style.display = 'flex';
+  }
+</script>
+</body>
+</html>
